@@ -15,7 +15,7 @@ const fixture: DecompiledMap = {
 }
 // ground row
 fixture.map.tiles = fixture.map.tiles.map((t, i) => {
-  const x = i % 40, y = Math.floor(i / 40)
+  const y = Math.floor(i / 40)
   return y >= 10 ? 1 : t
 })
 
