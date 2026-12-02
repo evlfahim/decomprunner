@@ -16,8 +16,11 @@ describe('accuracyMeter', () => {
     expect(m.input).toBe(1)
     expect(m.overall).toBe(1)
   })
-  it('degrades input metric at low fidelity', () => {
+  it('degrades all metrics at low fidelity', () => {
     const m = accuracyMeter(port, 0)
+    expect(m.gravity).toBeLessThan(1)
+    expect(m.jump).toBeLessThan(1)
+    expect(m.run).toBeLessThan(1)
     expect(m.input).toBeLessThan(1)
     expect(m.overall).toBeLessThan(1)
   })

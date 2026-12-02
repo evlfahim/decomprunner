@@ -40,7 +40,9 @@ describe('effectivePort', () => {
     expect(eff.coyoteTime).toBeCloseTo(0.1 * 0.625)
     expect(eff.friction).toBeCloseTo(800 * 0.625)
     expect(eff.jumpCut).toBeCloseTo(1 - 0.5 * 0.5)
-    expect(eff.gravity).toBe(2000)
+    expect(eff.gravity).toBeCloseTo(2000 * 0.75)
+    expect(eff.jumpVelocity).toBeCloseTo(600 * 0.75)
+    expect(eff.runSpeed).toBeCloseTo(150 * 0.75)
   })
 
   it('clamps fidelity to 0..1', () => {

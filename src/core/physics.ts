@@ -34,14 +34,16 @@ export interface EffectivePort {
 
 /**
  * Scale port constants by fidelity (0..1). Lower fidelity means:
- * less coyote time, weaker jump cut, weaker friction (slippery).
+ * weaker gravity/jump/run speed, less coyote time, weaker jump cut,
+ * weaker friction (slippery).
  */
 export function effectivePort(port: PortSpec, fidelity: number): EffectivePort {
   const f = Math.max(0, Math.min(1, fidelity))
+  const strength = 0.5 + 0.5 * f
   return {
-    gravity: port.gravity,
-    jumpVelocity: port.jumpVelocity,
-    runSpeed: port.runSpeed,
+    gravity: port.gravity * strength,
+    jumpVelocity: port.jumpVelocity * strength,
+    runSpeed: port.runSpeed * strength,
     coyoteTime: port.coyoteTime * (0.25 + 0.75 * f),
     jumpCut: 1 - (1 - port.jumpCut) * f,
     friction: port.friction * (0.25 + 0.75 * f),

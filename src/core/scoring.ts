@@ -18,7 +18,7 @@ function metric(ideal: number, actual: number): number {
 
 /**
  * Accuracy meter comparing the fidelity-scaled effective port against the ideal port.
- * gravity/jump/run are unscaled (always 1); input timing (coyote) degrades with fidelity.
+ * gravity/jump/run/input all degrade with fidelity.
  */
 export function accuracyMeter(port: PortSpec, fidelity: number): AccuracyMeter {
   const f = Math.max(0, Math.min(1, fidelity))

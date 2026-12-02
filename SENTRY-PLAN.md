@@ -38,5 +38,5 @@ Keep src/core pure TypeScript with no DOM/canvas imports; expose DecompRunnerCor
 - [x] 12. Write README.md with how to run locally, how to test, and how to wrap src/core as a plugin; final check npm test && npm run build
 - [x] 13. Guard the 'in' check in createGame (or call loadMap before inspecting data) so raw JSON strings/non-objects don't throw a raw TypeError
 - [x] 14. Make scripts/report.ts catch file/JSON errors and print a clean message instead of a stack trace
-- [ ] 15. Scale gravity/jump/run in effectivePort/accuracyMeter by fidelity so the HUD reflects all four accuracy dimensions
+- [x] 15. Scale gravity/jump/run in effectivePort/accuracyMeter by fidelity so the HUD reflects all four accuracy dimensions
 - [ ] 16. Fix README touch-zone docs to match zoneFor() boundaries and remove unused template cruft (counter.ts, .counter CSS); also handle empty maps in mapFidelity
