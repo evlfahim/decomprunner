@@ -24,7 +24,7 @@ TypeScript + Vite + Canvas, Node/Vitest for tests, plain web build, no paid serv
 Keep src/core pure TypeScript with no DOM/canvas imports; expose DecompRunnerCore, map loader, physics, fidelity, and scoring as an npm-style package; UI is a thin adapter that can be replaced by a browser extension, game shell, or Sentry workshop plugin manifest.
 
 ## Steps
-- [ ] 1. Scaffold project: npm create vite@latest decomp-runner -- --template vanilla-ts; add vitest and run npm test
+- [x] 1. Scaffold project: npm create vite@latest decomp-runner -- --template vanilla-ts; add vitest and run npm test
 - [ ] 2. Add src/core/types.ts and src/core/map.ts for map/tileset/port data; add unit tests and run npx vitest run
 - [ ] 3. Implement tileset loader and fidelity scoring in src/core/fidelity.ts; test with a fixture map and run npx vitest run
 - [ ] 4. Implement source-port physics in src/core/physics.ts (gravity, jump, run, coyote, friction); test against fixture port and run npx vitest run
