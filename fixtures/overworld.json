@@ -1,0 +1,29 @@
+{
+  "map": {
+    "name": "overworld",
+    "width": 12,
+    "height": 6,
+    "tiles": [
+      -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+      -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+      -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+      -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+      1,1,1,1,1,1,1,1,1,1,1,1,
+      1,1,1,1,1,1,1,1,1,1,1,1
+    ],
+    "spawn": { "x": 1, "y": 3 },
+    "checkpoints": [ { "x": 5, "y": 3 }, { "x": 9, "y": 3 } ]
+  },
+  "tileset": {
+    "name": "overworld-tileset",
+    "tileSize": 16,
+    "tileFidelity": { "1": 0.95 },
+    "collision": { "1": true },
+    "animFrames": { "1": 2 }
+  },
+  "port": {
+    "name": "overworld-port",
+    "gravity": 0.5, "jumpVelocity": 8, "runSpeed": 2.2,
+    "coyoteTime": 0.1, "jumpCut": 0.5, "friction": 0.8, "jumpBuffer": 0.12
+  }
+}

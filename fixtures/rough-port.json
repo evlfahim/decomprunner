@@ -1,0 +1,26 @@
+{
+  "map": {
+    "name": "rough-port",
+    "width": 10,
+    "height": 5,
+    "tiles": [
+      -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+      -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+      -1,-1,-1,-1,-1,-1,-1,-1,-1,-1,
+      2,2,2,2,2,2,2,2,2,2,
+      2,2,2,2,2,2,2,2,2,2
+    ],
+    "spawn": { "x": 1, "y": 2 },
+    "checkpoints": [ { "x": 7, "y": 2 } ]
+  },
+  "tileset": {
+    "name": "rough-tileset",
+    "tileSize": 16,
+    "tileFidelity": { "2": 0.3 }
+  },
+  "port": {
+    "name": "rough-port",
+    "gravity": 0.6, "jumpVelocity": 7, "runSpeed": 2.0,
+    "coyoteTime": 0.08, "jumpCut": 0.6, "friction": 0.7, "jumpBuffer": 0.1
+  }
+}
