@@ -25,7 +25,7 @@ Keep src/core pure TypeScript with no DOM/canvas imports; expose DecompRunnerCor
 
 ## Steps
 - [x] 1. Scaffold project: npm create vite@latest decomp-runner -- --template vanilla-ts; add vitest and run npm test
-- [ ] 2. Add src/core/types.ts and src/core/map.ts for map/tileset/port data; add unit tests and run npx vitest run
+- [x] 2. Add src/core/types.ts and src/core/map.ts for map/tileset/port data; add unit tests and run npx vitest run
 - [ ] 3. Implement tileset loader and fidelity scoring in src/core/fidelity.ts; test with a fixture map and run npx vitest run
 - [ ] 4. Implement source-port physics in src/core/physics.ts (gravity, jump, run, coyote, friction); test against fixture port and run npx vitest run
 - [ ] 5. Implement runner loop and collision in src/core/runner.ts; test deterministic stepping and run npx vitest run

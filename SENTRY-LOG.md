@@ -1,0 +1,1 @@
+- 2026-12-02 05:40 Step 1 done: Scaffolded Vite + vanilla-ts project at repo root (restored original .gitignore), installed deps and vitest, added `npm test` script with a smoke test; `npm test` and `npm run build` both pass.
