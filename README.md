@@ -1,10 +1,31 @@
 # DecompRunner
 
-A browser runner where every tileset and source-port quirk changes the physics, so chasing fidelity to the original game is the core gameplay loop.
+A browser runner where every tileset and source-port quirk changes the physics — chasing fidelity to the original game is the core gameplay loop.
+
+![Desktop](docs/screenshots/desktop.png)
+
+![Mobile](docs/screenshots/mobile.png)
 
 DecompRunner loads a decompiled game map (tiles + tileset metadata + a source-port movement spec) and plays it as a runner. Tileset fidelity (per-tile score, collision, animation) and source-port accuracy (gravity, jump, run speed, input timing) directly shape the movement: coyote time, jump cut, friction, and tile-edge rules all degrade as fidelity drops.
 
-## Run locally
+## Why it is better
+
+| Alternative | What it lacks | DecompRunner |
+| --- | --- | --- |
+| Generic endless runners | Maps are decoration | Map fidelity changes physics every frame |
+| Tile-only platformers | Ignore source-port movement rules | Gravity, jump, run speed, input timing are scored and applied |
+| Decompilation viewers | Show code, no playable feedback | Accuracy meter + checkpoint scoring give playable feedback |
+
+## Features
+
+- Import decompiled map JSON plus tileset metadata
+- Tileset fidelity score per tile, collision, and animation
+- Source-port accuracy meter for gravity, jump, run speed, and input timing
+- Movement changes when fidelity drops: coyote time, jump cut, friction, and tile-edge rules
+- Checkpoint and replay system with accuracy-weighted scoring
+- Plugin API for custom tilesets, ports, and scoring rules
+
+## Install and run
 
 ```sh
 npm install
@@ -13,9 +34,9 @@ npm run build    # type-check + production build
 npm run preview  # preview the production build
 ```
 
-Open the printed URL (default http://localhost:5173). Keyboard: Arrows/WASD to move, Space/Up/W to jump, R to reset, X to respawn. Touch: left 40% to move left, right 40% to move right, middle 20% to jump.
+Open the printed URL (default http://localhost:5173). Keyboard: Arrows/WASD to move, Space/Up/W to jump, R to reset, X to respawn. Touch: left 40% to move left, middle 20% to jump, right 40% to move right.
 
-## Test
+## Tests
 
 ```sh
 npm test         # vitest run (full suite)
@@ -46,7 +67,7 @@ npx vite-node scripts/report.ts fixtures/overworld.json   # one map
 - `loadPlugin(raw)`, `applyPlugin(plugin, data)`, `pluginScore(plugin, ctx)` — plugin API.
 - `buildReport(raw)`, `formatReport(report)`, `reportToJson(report)` — fidelity reports.
 
-## Wrapping src/core as a plugin
+## Becoming a plugin
 
 `src/core` is dependency-free pure TypeScript. To expose it as an npm-style package:
 
