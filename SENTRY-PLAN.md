@@ -32,7 +32,7 @@ Keep src/core pure TypeScript with no DOM/canvas imports; expose DecompRunnerCor
 - [x] 6. Add accuracy meter and checkpoint scoring in src/core/scoring.ts; test edge cases and run npx vitest run
 - [x] 7. Build Canvas UI in src/ui/app.ts that only calls core APIs; add a smoke test and run npm run build
 - [x] 8. Add keyboard/touch input adapter in src/ui/input.ts; verify with a manual run via npm run dev
-- [ ] 9. Add replay recording/playback in src/core/replay.ts; test round-trip and run npx vitest run
+- [x] 9. Add replay recording/playback in src/core/replay.ts; test round-trip and run npx vitest run
 - [ ] 10. Add plugin manifest and loader in src/core/plugin.ts; test a sample plugin and run npx vitest run
 - [ ] 11. Add fixture maps and a fidelity report generator in src/core/report.ts; run npx vitest run and npm run report
 - [ ] 12. Write README.md with how to run locally, how to test, and how to wrap src/core as a plugin; final check npm test && npm run build
