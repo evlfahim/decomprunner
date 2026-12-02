@@ -28,7 +28,7 @@ Keep src/core pure TypeScript with no DOM/canvas imports; expose DecompRunnerCor
 - [x] 2. Add src/core/types.ts and src/core/map.ts for map/tileset/port data; add unit tests and run npx vitest run
 - [x] 3. Implement tileset loader and fidelity scoring in src/core/fidelity.ts; test with a fixture map and run npx vitest run
 - [x] 4. Implement source-port physics in src/core/physics.ts (gravity, jump, run, coyote, friction); test against fixture port and run npx vitest run
-- [ ] 5. Implement runner loop and collision in src/core/runner.ts; test deterministic stepping and run npx vitest run
+- [x] 5. Implement runner loop and collision in src/core/runner.ts; test deterministic stepping and run npx vitest run
 - [ ] 6. Add accuracy meter and checkpoint scoring in src/core/scoring.ts; test edge cases and run npx vitest run
 - [ ] 7. Build Canvas UI in src/ui/app.ts that only calls core APIs; add a smoke test and run npm run build
 - [ ] 8. Add keyboard/touch input adapter in src/ui/input.ts; verify with a manual run via npm run dev
