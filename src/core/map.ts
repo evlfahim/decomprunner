@@ -18,10 +18,11 @@ export function parseMapData(raw: unknown): MapData {
   const m = raw as Record<string, unknown>
   if (typeof m.name !== 'string' || !m.name) throw new MapParseError('map.name required')
   assertFinite(m.width, 'map.width'); assertFinite(m.height, 'map.height')
-  if (!Number.isInteger(m.width) || !Number.isInteger(m.height) || m.width < 1 || m.height < 1) {
+  const width = m.width as number, height = m.height as number
+  if (!Number.isInteger(width) || !Number.isInteger(height) || width < 1 || height < 1) {
     throw new MapParseError('map.width/height must be positive integers')
   }
-  if (!Array.isArray(m.tiles) || m.tiles.length !== m.width * m.height) {
+  if (!Array.isArray(m.tiles) || m.tiles.length !== width * height) {
     throw new MapParseError('map.tiles must be an array of width*height entries')
   }
   for (const t of m.tiles) {
@@ -30,20 +31,20 @@ export function parseMapData(raw: unknown): MapData {
   const spawn = m.spawn as Record<string, unknown> | undefined
   if (!spawn || typeof spawn !== 'object') throw new MapParseError('map.spawn required')
   assertFinite(spawn.x, 'map.spawn.x'); assertFinite(spawn.y, 'map.spawn.y')
-  if (spawn.x < 0 || spawn.x >= m.width || spawn.y < 0 || spawn.y >= m.height) {
+  if (spawn.x < 0 || spawn.x >= width || spawn.y < 0 || spawn.y >= height) {
     throw new MapParseError('map.spawn out of bounds')
   }
   const checkpoints = Array.isArray(m.checkpoints)
     ? m.checkpoints.map((c, i) => {
         const cp = c as Record<string, unknown>
         assertFinite(cp?.x, `map.checkpoints[${i}].x`); assertFinite(cp?.y, `map.checkpoints[${i}].y`)
-        if (cp.x < 0 || cp.x >= m.width || cp.y < 0 || cp.y >= m.height) {
+        if (cp.x < 0 || cp.x >= width || cp.y < 0 || cp.y >= height) {
           throw new MapParseError(`map.checkpoints[${i}] out of bounds`)
         }
         return { x: cp.x, y: cp.y }
       })
     : undefined
-  return { name: m.name, width: m.width, height: m.height, tiles: [...m.tiles], spawn: { x: spawn.x, y: spawn.y }, checkpoints }
+  return { name: m.name, width, height, tiles: [...m.tiles], spawn: { x: spawn.x, y: spawn.y }, checkpoints }
 }
 
 export function parseTileset(raw: unknown): TilesetMeta {

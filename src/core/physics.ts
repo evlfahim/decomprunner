@@ -65,13 +65,12 @@ export class Player {
     this.size = tileSize
   }
 
-  get state(this: Player): PhysicsState {
+  get state(): PhysicsState {
     return { x: this.x, y: this.y, vx: this.vx, vy: this.vy, onGround: this.onGround, coyote: this.coyote, buffer: this.buffer }
   }
 
   step(dt: number, input: PhysicsInput, map: MapData, tileset: TilesetMeta, port: PortSpec, fidelity = 1): void {
     const eff = effectivePort(port, fidelity)
-    const size = this.size
 
     // Jump buffering
     if (input.jumpPressed) this.buffer = eff.jumpBuffer
@@ -123,12 +122,6 @@ export class Player {
     // Ground state after resolution
     this.onGround = this.checkGround(map, tileset)
     if (this.onGround) this.coyote = eff.coyoteTime
-  }
-
-  private solidAt(map: MapData, tileset: TilesetMeta, px: number, py: number): boolean {
-    const tx = Math.floor(px / this.size)
-    const ty = Math.floor(py / this.size)
-    return isSolid(map, tileset, tx, ty)
   }
 
   private resolveAxis(map: MapData, tileset: TilesetMeta, axis: 'x' | 'y'): void {

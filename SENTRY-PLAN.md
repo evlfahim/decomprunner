@@ -30,7 +30,7 @@ Keep src/core pure TypeScript with no DOM/canvas imports; expose DecompRunnerCor
 - [x] 4. Implement source-port physics in src/core/physics.ts (gravity, jump, run, coyote, friction); test against fixture port and run npx vitest run
 - [x] 5. Implement runner loop and collision in src/core/runner.ts; test deterministic stepping and run npx vitest run
 - [x] 6. Add accuracy meter and checkpoint scoring in src/core/scoring.ts; test edge cases and run npx vitest run
-- [ ] 7. Build Canvas UI in src/ui/app.ts that only calls core APIs; add a smoke test and run npm run build
+- [x] 7. Build Canvas UI in src/ui/app.ts that only calls core APIs; add a smoke test and run npm run build
 - [ ] 8. Add keyboard/touch input adapter in src/ui/input.ts; verify with a manual run via npm run dev
 - [ ] 9. Add replay recording/playback in src/core/replay.ts; test round-trip and run npx vitest run
 - [ ] 10. Add plugin manifest and loader in src/core/plugin.ts; test a sample plugin and run npx vitest run

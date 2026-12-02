@@ -27,7 +27,7 @@ export interface RunnerState {
  * No wall-clock, no randomness — same inputs always produce the same state.
  */
 export class Runner {
-  readonly player: Player
+  player: Player
   readonly map: MapData
   readonly tileset: TilesetMeta
   readonly port: PortSpec
@@ -48,7 +48,7 @@ export class Runner {
     this.player = new Player(data.map.spawn.x, data.map.spawn.y, data.tileset.tileSize)
   }
 
-  get state(this: Runner): RunnerState {
+  get state(): RunnerState {
     return {
       x: this.player.x, y: this.player.y, vx: this.player.vx, vy: this.player.vy,
       onGround: this.player.onGround, time: this.time, distance: this.distance,

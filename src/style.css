@@ -294,3 +294,6 @@ code {
     border-right-color: var(--border);
   }
 }
+html, body { margin: 0; background: #0d1117; height: 100%; }
+#app { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+#game { width: min(96vw, 960px); height: auto; border: 1px solid #30363d; border-radius: 8px; }
