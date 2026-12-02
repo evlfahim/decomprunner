@@ -13,7 +13,7 @@ npm run build    # type-check + production build
 npm run preview  # preview the production build
 ```
 
-Open the printed URL (default http://localhost:5173). Keyboard: Arrows/WASD to move, Space/Up/W to jump, R to reset, X to respawn. Touch: left/right thirds to move, middle third to jump.
+Open the printed URL (default http://localhost:5173). Keyboard: Arrows/WASD to move, Space/Up/W to jump, R to reset, X to respawn. Touch: left 40% to move left, right 40% to move right, middle 20% to jump.
 
 ## Test
 

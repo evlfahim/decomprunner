@@ -45,7 +45,7 @@ export function mapFidelity(map: MapData, tileset: TilesetMeta): FidelityBreakdo
       tile += b.tile; collision += b.collision; animation += b.animation; n++
     }
   }
-  if (n === 0) return { tile: 1, collision: 1, animation: 1, overall: 1 }
+  if (n === 0) return { tile: 0, collision: 0, animation: 0, overall: 0 }
   const t = tile / n, c = collision / n, a = animation / n
   return { tile: t, collision: c, animation: a, overall: t * 0.5 + c * 0.25 + a * 0.25 }
 }

@@ -71,6 +71,6 @@ describe('tileset loader / fidelity', () => {
     const empty = structuredClone(fixture)
     empty.map.tiles = new Array(8).fill(-1)
     const loaded = loadMap(empty)
-    expect(loaded.fidelity).toBe(1)
+    expect(loaded.fidelity).toBe(0)
   })
 })
