@@ -64,9 +64,10 @@ export interface Game {
 }
 
 export function createGame(canvas: CanvasLike, data: DecompiledMap | LoadedMap | unknown = DEMO_MAP): Game {
-  const loaded = 'fidelity' in (data as object)
-    ? (data as LoadedMap)
-    : loadMap(data)
+  const loaded =
+    typeof data === 'object' && data !== null && !Array.isArray(data) && 'fidelity' in data
+      ? (data as LoadedMap)
+      : loadMap(data)
   const runner = new Runner(loaded, loaded.fidelity)
   const checkpoints: CheckpointRecord[] = []
 

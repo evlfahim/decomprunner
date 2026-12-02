@@ -30,3 +30,16 @@ describe('ui smoke', () => {
     expect(game.view().dead).toBe(false)
   })
 })
+
+describe('createGame raw input', () => {
+  it('accepts a JSON string', () => {
+    const game = createGame(stubCanvas(), JSON.stringify(DEMO_MAP))
+    expect(game.view().fidelity).toBeGreaterThan(0)
+  })
+
+  it('rejects non-objects with a clean error', () => {
+    expect(() => createGame(stubCanvas(), 'not json')).toThrow()
+    expect(() => createGame(stubCanvas(), 42)).toThrow()
+    expect(() => createGame(stubCanvas(), null)).toThrow()
+  })
+})

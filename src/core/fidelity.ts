@@ -52,7 +52,8 @@ export function mapFidelity(map: MapData, tileset: TilesetMeta): FidelityBreakdo
 
 /** Load and validate a decompiled map, attaching an overall fidelity score. */
 export function loadMap(raw: unknown): LoadedMap {
-  const d: DecompiledMap = parseDecompiledMap(raw)
+  const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw
+  const d: DecompiledMap = parseDecompiledMap(parsed)
   const f = mapFidelity(d.map, d.tileset)
   return { ...d, fidelity: f.overall }
 }
